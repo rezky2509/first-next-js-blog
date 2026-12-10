@@ -1,0 +1,34 @@
+name: CI
+
+on: 
+  push: 
+    branches: 
+      - main
+    pull_request:
+      branches:
+      - main
+
+permission: 
+  contents: read
+
+jobs: 
+  verify: 
+    name: Verify 
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps: 
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies 
+        uses: bun add 
+      
+      - name: Checking linting 
+        uses: bun run lint
+
+      - name: Verify Project Build
+        uses: bun run buid 
