@@ -1,8 +1,7 @@
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardFooter,CardHeader } from '@/components/ui/card'
 import { api } from '@/convex/_generated/api'
-import { fetchQuery, preloadQuery } from 'convex/nextjs'
-import { usePaginatedQuery, useQuery } from 'convex/react'
+import { fetchQuery } from 'convex/nextjs'
 
 import Image from 'next/image'
 import Link from 'next/link'
@@ -10,11 +9,8 @@ import { Suspense } from 'react'
 
 import { Skeleton } from '@/components/ui/skeleton'
 import { cacheLife } from 'next/cache'
-import { toast } from 'sonner'
 import { Separator } from '@base-ui/react/separator'
 import { Metadata } from 'next'
-import { connection } from 'next/server'
-import { PaginationWithLinks } from '@/components/web/PaginationWithLinksProps'
 
 // Caching
 // export const dynamic = "auto"

@@ -15,9 +15,16 @@ export const postBlogSchema = z.object({
     // Using union because it can accept two type
     // Because, on tanstack form the default value should be undefined since 
     // there is no image is upload YET
-    image: z.union([z.file().refine(
+    image: z.union(
+        [z.file().refine(
         // refine meaning the file type only
         (File) => ["image/jpeg", "image/jpg", "image/png"].includes(File.type),
         "Only accept .jpg, .jpeg, .png"
-    ),z.undefined()])
+        ),
+        // The second type
+        z.undefined()])
+        // Preventing ESlint error because, during pre-render the 
+        // image is undefined and not yet being upload
+        // So your defaultValues can stay undefined, and parsed.data.image.type works without ?. or !
+        .refine((file): file is File => file !== undefined, "Image is required")
 })

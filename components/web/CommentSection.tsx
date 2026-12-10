@@ -1,6 +1,5 @@
 "use client"
 
-import React from 'react'
 import { Card, CardContent, CardHeader } from '../ui/card'
 import { MessageSquare } from 'lucide-react'
 import { AnyFieldApi, useForm } from '@tanstack/react-form'
@@ -10,13 +9,12 @@ import { Button } from '../ui/button'
 import { Spinner } from '../ui/spinner'
 import { useParams } from 'next/navigation'
 import { Id } from '@/convex/_generated/dataModel'
-import { Preloaded, useMutation, usePreloadedQuery, useQuery } from 'convex/react'
+import { Preloaded, useMutation, usePreloadedQuery } from 'convex/react'
 import { api } from '@/convex/_generated/api'
 import { toast } from 'sonner'
 import { Avatar, AvatarFallback } from '../ui/avatar'
 import { AvatarImage } from '../ui/avatar'
 import { Separator } from '../ui/separator'
-import { preloadQuery } from 'convex/nextjs'
 
 
 // Error Message from Tanstack Form 
@@ -80,7 +78,7 @@ const CommentSection = (props: {
             toast.success("Successfully comment")
             form.reset()      
            } catch (error) {
-            toast.error("Failed to create post")      
+            toast.error(`Failed to create post ${error}`)      
            } 
         }
     })
@@ -130,12 +128,11 @@ const CommentSection = (props: {
                     form.handleSubmit()
                 }}
                 >
+                    
                 <form.Field
-                name="body"
-                children={(field)=>{
-                    return (
-                        <>
-                        <div>
+                name="body">
+                {(field)=>                    
+                    <div>
                             {/* Render the error  */}
                             <FieldInfo field={field}/>
                             <Textarea
@@ -144,10 +141,9 @@ const CommentSection = (props: {
                             onChange={(e)=>field.handleChange(e.target.value)}
                             placeholder='Write a comment...'
                             className='rounded-md'/>
-                        </div>
-                        </>
-                    )
-                }}/>
+                    </div> }
+                </form.Field>
+
                 <form.Subscribe selector={(state) => [state.isSubmitting]}>
                     {([isSubmitting]) => (
                         <Button type="submit" disabled={isSubmitting} className="mt-4 rounded-md">

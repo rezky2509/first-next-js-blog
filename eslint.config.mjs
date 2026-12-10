@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Convex generated file had some disable eslint syntax, so include here 
+    "convex/_generated/**"
   ]),
 ]);
 

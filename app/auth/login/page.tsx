@@ -61,9 +61,9 @@ const LoginPage = () => {
                 }
               })
           },
-          onSubmitInvalid(props) {
-            // console.log(props)
-          },
+          // onSubmitInvalid(props) {
+          //   // console.log(props)
+          // },
       })
 
   return (
@@ -118,9 +118,9 @@ const LoginPage = () => {
                     // Can submit can be true when the form is actually submitting. 
                     // It checks more than just validation — it also checks whether the form is currently submitting or validating.
                     // Roughly under the hood it do => canSubmit = isValid && !isSubmitting && !isValidating
-                    selector={(state) => [state.canSubmit, state.isSubmitting]}>
+                    selector={(state) => [state.isSubmitting]}>
                       {/* Listening to these two event */}
-                      {([canSubmit, isSubmitting]) => (
+                      {([isSubmitting]) => (
                         <Button
                         disabled={isSubmitting}
                           className="rounded-md mt-5 w-full"

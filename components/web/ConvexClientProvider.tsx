@@ -15,8 +15,10 @@
 //   return <ConvexProvider client={convex}>{children}</ConvexProvider>;
 // }
 
+
+
 'use client'
-import React, { ReactNode } from "react"
+import React, { ReactNode, ComponentProps } from "react"
 import { ConvexReactClient } from "convex/react"
 // Thiis is the better auth configuration
 import {authClient} from '@/lib/auth-client'
@@ -28,12 +30,14 @@ const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!,{
   // Require to be authenticated then the data will automatically fetching
 })
 
+type ProviderAuthClient = ComponentProps<typeof ConvexBetterAuthProvider>["authClient"]
+
 export function ConvexClientProvider({children, initialToken}:{children: ReactNode, initialToken?: string | null}) {
   return (
     <ConvexBetterAuthProvider
       client={convex}
-      // Due to generic type changes introduced in newer versions of better-auth, passing that shape as a generic argument causes TypeScrip
-      authClient={authClient as any}
+      // Due to generic type changes introduced in newer versions of better-auth, passing that shape as a generic argument causes TypeScript linting error
+      authClient={authClient as unknown as ProviderAuthClient}
       initialToken={initialToken}
     >
       {children}

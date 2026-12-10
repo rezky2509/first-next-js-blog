@@ -6,13 +6,11 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from "@/components/ui/button"
 import { AnyFieldApi, useForm } from '@tanstack/react-form'
-import { useMutation } from 'convex/react'
-import { api } from '@/convex/_generated/api'
 import { Spinner } from "@/components/ui/spinner"
 import { toast } from 'sonner'
 import {useRouter} from 'next/navigation'
 import { createBlogAction } from '@/app/action'
-import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { Field, FieldDescription } from '@/components/ui/field'
 import { useRef } from 'react'
 
 
@@ -115,49 +113,46 @@ const Create = () => {
                     form.handleSubmit()
                 }}> 
                 {/* Register the field */}
+                {/*  Do not pass children as props. Instead, 
+                nest children between the opening and closing tags  react/no-children-prop */}
+                {/* Do not like this 
+                <form.Field name="title" children={(field)=>()}/>
+                Instead, wrap within the form.field to render the children
+                */}
+                <form.Field name="title">
+                    {(field) => (
+                        <div>
+                        <FieldInfo field={field} />
+                        <Input
+                            type="text"
+                            value={field.state.value}
+                            aria-invalid={field.state.meta.errors.length > 0}
+                            className="mb-2 rounded-md"
+                            placeholder="Title"
+                            onBlur={field.handleBlur}
+                            onChange={(e) => field.handleChange(e.target.value)}
+                        />
+                        </div>
+                    )}
+                </form.Field>
+
                 <form.Field
-                name='title'
-                // Render the input field 
-                children={(field)=>{
-                    // Render as JSX
-                    return (
-                        <>
-                            <div>
-                                {/* Render the error  */}
-                                <FieldInfo field={field}/>
-                                <Input 
-                                type='text'
-                                value={field.state.value}
-                                aria-invalid={field.state.meta.errors.length>0}
-                                className='mb-2 rounded-md'
-                                placeholder='Title'
-                                onChange={(e)=>field.handleChange(e.target.value)}
-                                // When value change, pass it to Tanstack Form Hook
-                                />
-                            </div>
-                        </>
-                    )
-                }}/>
-                <form.Field
-                name="content"
-                children={(field)=>{
-                    return (
-                        <>
-                            <div>
-                                {/* Render the error  */}
-                                <FieldInfo field={field}/>
-                                <Textarea 
-                                value={field.state.value}
-                                aria-invalid={field.state.meta.errors.length>0}
-                                className='mb-2 rounded-md'
-                                placeholder='Content'
-                                onChange={(e)=>field.handleChange(e.target.value)} 
-                                // {/* // When value change, pass it to Tanstack Form Hook
-                                />
-                            </div>
-                        </>
-                    )
-                }}/>
+                name="content">
+                {(field)=>(
+                    <div>
+                        {/* Render the error  */}
+                        <FieldInfo field={field}/>
+                        <Textarea 
+                        value={field.state.value}
+                        aria-invalid={field.state.meta.errors.length>0}
+                        className='mb-2 rounded-md'
+                        placeholder='Content'
+                        onChange={(e)=>field.handleChange(e.target.value)} 
+                        // {/* // When value change, pass it to Tanstack Form Hook
+                        />
+                    </div>
+                )}
+                </form.Field>
 
                 <form.Field
                 name="image"
@@ -168,43 +163,41 @@ const Create = () => {
                         }
                     }
                 }}
-                children={
-                    (field)=>{
-                        return (
-                            <>
-                            <div className='pt-5'>
-                                <Field>
-                                    <FieldInfo field={field}/>
-                                    {/* Input type of file is uncontrol component */}
-                                    <Input 
-                                    type="file" 
-                                    ref={fileInputRef}
-                                    className='rounded-md pt-2' 
-                                    // This props determine the file type that is allow
-                                    accept='image/*'
-                                    onChange={
-                                        // Getting the file during event changes
-                                        (event)=>{
-                                            // Using the question mark ensuring there will be file 
-                                            const file = event.target.files?.[0]
+               >
+               {(field)=>
+                    (
+                        <div className='pt-5'>
+                            <Field>
+                                <FieldInfo field={field}/>
+                                {/* Input type of file is uncontrol component */}
+                                <Input 
+                                type="file" 
+                                ref={fileInputRef}
+                                className='rounded-md pt-2' 
+                                // This props determine the file type that is allow
+                                accept='image/*'
+                                onChange={
+                                    // Getting the file during event changes
+                                    (event)=>{
+                                        // Using the question mark ensuring there will be file 
+                                        const file = event.target.files?.[0]
 
-                                            // store it to the event handler of tanstack form
-                                            // field.handleChange(file)
-                                            // If you code like this, there is a possibility the file still empty or undefined. 
-                                            // Hence using the conditional 
-                                            if(file){
-                                                field.handleChange(file)
-                                            }
+                                        // store it to the event handler of tanstack form
+                                        // field.handleChange(file)
+                                        // If you code like this, there is a possibility the file still empty or undefined. 
+                                        // Hence using the conditional 
+                                        if(file){
+                                            field.handleChange(file)
                                         }
-                                    }     
-                                    />
-                                    <FieldDescription>Select a picture to upload.</FieldDescription>
-                                </Field>
-                            </div>
-                            </>
-                        )
-                    }
-                }/>
+                                    }
+                                }     
+                                />
+                                <FieldDescription>Select a picture to upload.</FieldDescription>
+                            </Field>
+                        </div>
+                    )
+                }
+                </form.Field>
 
                 <form.Subscribe
                 selector={(state)=>[state.isSubmitting]}>

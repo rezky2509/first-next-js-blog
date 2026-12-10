@@ -1,5 +1,5 @@
 import { Navbar } from '@/components/web/navbar'
-import React, {ViewTransition} from 'react'
+import React from 'react'
 
 // To be able to render the children component, pass as props
 // Note: React.ReactNode can also be a function component 
@@ -11,7 +11,6 @@ const sharedLayout = ({children}: {children: React.ReactNode}) => {
     <div>
         <Navbar/> 
         {/* This is shared layout */}
-
         {children}
     </div>
   )
