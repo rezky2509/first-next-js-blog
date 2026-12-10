@@ -33,9 +33,10 @@ jobs:
       - name: Verify project build
         run: bun run build
         env:
-          NEXT_PUBLIC_CONVEX_URL: ${{ vars.NEXT_PUBLIC_CONVEX_URL }}
-          NEXT_PUBLIC_CONVEX_SITE_URL: ${{ vars.NEXT_PUBLIC_CONVEX_SITE_URL }}
-          
+          NEXT_PUBLIC_CONVEX_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_URL }}
+          NEXT_PUBLIC_CONVEX_SITE_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_SITE_URL }}
+          NEXT_CONVEX_DEPLOY_KEY: ${{ secrets.NEXT_CONVEX_DEPLOY_KEY }}
+
 deploy:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -47,6 +48,6 @@ deploy:
       - run: bun run cf:build
       - uses: cloudflare/wrangler-action@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ secrets.NEXT_CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.NEXT_CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
