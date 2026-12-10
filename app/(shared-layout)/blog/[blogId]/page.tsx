@@ -5,7 +5,7 @@ import CommentSection from "@/components/web/CommentSection"
 import PostPresence from "@/components/web/PostPresence"
 import { api } from "@/convex/_generated/api"
 import { Id } from "@/convex/_generated/dataModel"
-import { fetchAuthQuery, getToken } from "@/lib/auth-server"
+import { fetchAuthQuery } from "@/lib/auth-server"
 import { fetchQuery, preloadQuery } from "convex/nextjs"
 import { ArrowLeft } from "lucide-react"
 import { Metadata } from "next"
@@ -120,7 +120,7 @@ const LoadPost = async({params}: PostIDRouteProps
 
 
     // Need to get the current loggedIn user // because the presence feature need the userId to track the online status
-    const token = await getToken()
+    // const token = await getToken()
     
 
     // We can optimized it by running as promise instead sequentially, 

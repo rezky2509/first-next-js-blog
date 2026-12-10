@@ -115,10 +115,7 @@ const SignUp = () => {
               }
             }
           )
-        },
-        onSubmitInvalid(props) {
-          // console.log(props)
-        },
+        }
     })
 
   return (
@@ -134,30 +131,24 @@ const SignUp = () => {
                 e.preventDefault();
                 form.handleSubmit();
             }}>
-                <form.Field name="name" 
-                    children={(field)=>{
-                        // You can view the meta data of the state
-                        // console.log(field.state.meta)
-                        return (
-                        <>
-                          <div>
-                              <FieldInfo field={field} />
-                              <Input
-                              type="text" 
-                              value={field.state.value} 
-                              //  If the error true, make the outer line red
-                              aria-invalid={field.state.meta.errors.length > 0}
-                              className="mb-2 rounded-md"
-                              onChange={(e)=>field.handleChange(e.target.value)} 
-                              placeholder="Username"/>
-                              {/* Pass the field since it hold the meta data to know if the field is touched or not
-                                  and if the field is touched then show the error. this is 
-                                  what i meant by use this function in 
-                                  the tanstack guide */}
-                          </div>
-                        </>
-                        )
-                    }}>
+                <form.Field name="name">
+                  {(field)=>(
+                    <div>
+                        <FieldInfo field={field} />
+                        <Input
+                        type="text" 
+                        value={field.state.value} 
+                        //  If the error true, make the outer line red
+                        aria-invalid={field.state.meta.errors.length > 0}
+                        className="mb-2 rounded-md"
+                        onChange={(e)=>field.handleChange(e.target.value)} 
+                        placeholder="Username"/>
+                        {/* Pass the field since it hold the meta data to know if the field is touched or not
+                            and if the field is touched then show the error. this is 
+                            what i meant by use this function in 
+                            the tanstack guide */}
+                    </div>
+                  )}
                 </form.Field>
                 <form.Field name="email" >
                     {/* Render Props to render the HTML tag */}

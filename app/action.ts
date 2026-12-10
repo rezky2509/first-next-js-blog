@@ -7,9 +7,7 @@ import { postBlogSchema } from "./schemas/blog";
 import {api} from '@/convex/_generated/api'
 
 // To mutate data 
-import {fetchMutation} from 'convex/nextjs'
-import { redirect } from "next/navigation";
-import { fetchAuthAction, fetchAuthMutation, getToken } from "@/lib/auth-server";
+import { fetchAuthMutation } from "@/lib/auth-server";
 import { ConvexError } from "convex/values";
 import { revalidatePath } from "next/cache";
 
@@ -26,8 +24,15 @@ export type ActionResult = {
 }
 
 // This the server action or function
-export async function createBlogAction(values: z.infer<typeof postBlogSchema>){   
-
+// Because z.input is the data before Zod has checked 
+// So meaning, tanstack form had check it validity alongside with zod. 
+// z.input is the type of the data before parsing (raw, like your form's value).
+// z.infer is the type of the data after parsing (cleansed, like parsed.data). z.output means the same thing.
+export async function createBlogAction(values: z.input<typeof postBlogSchema>){   
+    // Why it need pass different checking on client and server action
+// Because the two checks protect different things.
+// The form check (browser) is for the user. It shows "Image is required" right away, without a trip to the server.
+// The safeParse check (server) is for your app. A server action can be called directly by anyone with a crafted request, skipping your form and its validation entirely.
 
     // 1. Manual fetchMutation with manual token validation 
     // Get the token from the stored cookies
@@ -64,8 +69,10 @@ export async function createBlogAction(values: z.infer<typeof postBlogSchema>){
         const uploadResult = await fetch(imageUrl!,{
             method: 'POST',
             headers:{
-            //   The ! tells typescript to not worry about it, that it will not be undefined  // 
-                'Content-Type': parsed.data.image?.type!
+            // Eslint still throw error because there is still posibility of this value error. 
+            // Please refer to the post creation schema of zod. app/schemas/blog.ts
+            // The content define that the fetching is to fetch an image or undefined. 
+                'Content-Type': parsed.data.image.type
             },
             // Use the parsed(that received as an argument from the client)
             body:parsed.data.image
@@ -111,7 +118,7 @@ export async function createBlogAction(values: z.infer<typeof postBlogSchema>){
         revalidatePath('/blogs')
         // You can refresh the stale cache from the path as many as you want
     } catch (error) {
-        throw new ConvexError('Something went wrong')
+        throw new ConvexError(`Something went wrong ${error}`)
     }
     // Redirecting from server action
     // https://nextjs.org/docs/app/api-reference/functions/redirect
