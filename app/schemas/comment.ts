@@ -1,0 +1,9 @@
+import { Id } from "@/convex/_generated/dataModel";
+import z from "zod";
+
+export const commentSchema = z.object({
+    body: z.string().min(3),
+    // the post id need to be type of convex ID format
+    // Create GEnerics from the id that is refere to the posts table
+    postId: z.custom<Id<"posts">>()
+})

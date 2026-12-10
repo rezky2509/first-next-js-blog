@@ -12,6 +12,27 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // https://nextjs.org/docs/app/getting-started/images#remote-images
+  // Whitelist domain that store images or file
+  images: {
+      remotePatterns: [
+        {
+          hostname: 'encrypted-tbn0.gstatic.com',
+          protocol:'https',
+          port:''
+        },
+        {
+          // This is the domain from the backend image 
+          // or bucket storage
+          hostname: "127.0.0.1",
+          protocol:'http',
+          port:'3210'
+        }
+      ],
+      // Due to the object storage is store locally, need to add these setting
+      // Please disable this when deployment
+      dangerouslyAllowLocalIP: true
+    },
 };
 
 export default nextConfig;

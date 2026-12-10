@@ -1,0 +1,37 @@
+// This is where you defined your database schema
+// https://docs.convex.dev/database/schemas
+
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+
+export default defineSchema ({
+    // This is the table
+    posts: defineTable({
+        // Inside here is the lists of field
+        // usinng V or Validator builtin convex values
+        // v.string() (Similar to zod validator)
+        title: v.string(),
+        body: v.string(),
+        authorId: v.string(),
+        // This field or column will store the ID of the image 
+        // The reasoning is because, it need to be unique prevent clashes
+        // You can make optional for the field. 
+        // That means, the column can be empty
+        imageStorageId: v.optional(v.id('_storage'))
+        // This search index name must be unique
+    }).searchIndex("search_title",{
+        // This is the field which will be indexed for full text search.
+        searchField:"title"     
+    }).searchIndex("search_body",{
+        // This is the field which will be indexed for full text search.
+        searchField:"body"
+    }),
+
+    comments: defineTable({
+        // kinda similar to a foreign key to the post table
+        postId: v.id('posts'),
+        authorId: v.string(),
+        authorName: v.string(),
+        body: v.string()
+    })
+})
