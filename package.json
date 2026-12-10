@@ -18,6 +18,7 @@
     "@convex-dev/presence": "^0.4.1",
     "@hugeicons/core-free-icons": "^4.3.3",
     "@hugeicons/react": "^1.1.10",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@phosphor-icons/react": "^2.1.10",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-form-nextjs": "^1.33.5",
@@ -44,7 +45,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.2",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.173.0"
   },
   "packageManager": "bun@1.4.2",
   "ignoreScripts": [
