@@ -1,0 +1,4 @@
+reviews:
+  review_status: false   # no "Review skipped" comment
+  auto_review:
+    enabled: false
