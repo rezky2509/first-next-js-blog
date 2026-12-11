@@ -40,9 +40,19 @@ const nextConfig: NextConfig = {
         },
         {
           // This is the production 
-          hostname: "nextnoob.okayke.workers.dev"!,
+          hostname: "nextnoob.okayke.workers.dev",
           protocol:'https',
           port:''
+        },
+        {
+          // This is the production 
+          hostname: "chatty-caterpillar-312.convex.cloud",
+          protocol:'https'
+        },
+        {
+          // This is the production 
+          hostname: "chatty-caterpillar-312.convex.site",
+          protocol:'https'
         }
 
       ],
