@@ -31,7 +31,6 @@ jobs:
         run: bun run lint
 
       - name: Check env
-        run: |
-          if [ -z "$CONVEX_SITE_URL" ]; then echo "CONVEX_SITE_URL is MISSING"; else echo "CONVEX_SITE_URL is set"fi
+        run: if [ -z "$CONVEX_SITE_URL" ]; then echo "CONVEX_SITE_URL is MISSING"; else echo "CONVEX_SITE_URL is set"fi
         env:
           CONVEX_SITE_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_SITE_URL }}
