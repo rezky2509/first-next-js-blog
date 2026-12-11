@@ -34,5 +34,5 @@ jobs:
         env: # This environment Production
         # THIS MUST BE PLACED ON THE SECRETS not environment secrets
           NEXT_PUBLIC_CONVEX_URL: ${{ vars.NEXT_PUBLIC_CONVEX_URL }}
-          NEXT_PUBLIC_CONVEX_SITE_URL: ${{ vars.NEXT_PUBIC_CONVEX_SITE_URL }}
+          NEXT_PUBLIC_CONVEX_SITE_URL: ${{ vars.NEXT_PUBLIC_CONVEX_SITE_URL }}
           NEXT_PUBLIC_CONVEX_DEPLOY_KEY: ${{ vars.CONVEX_DEPLOYMENT}}
