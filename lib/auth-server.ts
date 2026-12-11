@@ -22,3 +22,6 @@ export const {
   // PLEASE CHANGE THIS BASE PATH
   basePath: "/api/auth",
 });
+
+
+console.log(`Reading the environment variable ${process.env.NEXT_CONVEX_SITE_URL}`)
