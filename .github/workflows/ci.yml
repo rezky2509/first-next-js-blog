@@ -16,7 +16,6 @@ jobs:
     name: Verify
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: production   # add this
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -29,8 +28,11 @@ jobs:
 
       - name: Check linting
         run: bun run lint
-      - name: Check env
-        run: |
-          if [ -z "$CONVEX_SITE_URL" ]; then echo "CONVEX_SITE_URL is MISSING"; else echo "CONVEX_SITE_URL is set"; fi
-        env:
-          CONVEX_SITE_URL: ${{ secrets.CONVEX_SITE_URL }}
+      
+      - name: Verify project build
+        run: bun run build
+        env: # This environment Production
+        # THIS MUST BE PLACED ON THE SECRETS not environment secrets
+          NEXT_PUBLIC_CONVEX_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_URL }}
+          NEXT_PUBLIC_CONVEX_SITE_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_SITE_URL }}
+          NEXT_PUBLIC_CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOYMENT}}
