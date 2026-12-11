@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
         },
         {
           // This is the production 
-          hostname: process.env.NEXT_PUBLIC_SITE_URL!,
+          hostname: "nextnoob.okayke.workers.dev"!,
           protocol:'https',
           port:''
         }
