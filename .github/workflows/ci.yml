@@ -28,8 +28,11 @@ jobs:
 
       - name: Check linting
         run: bun run lint
-
-      - name: Check env
-        run: test -n "$NEXT_PUBLIC_CONVEX_SITE_URL" && echo "set" || echo "MISSING"
-        env:
-          NEXT_PUBLIC_CONVEX_SITE_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_SITE_URL }}
+      
+      - name: Verify project build
+        run: bun run build
+        env: # This environment Production
+        # THIS MUST BE PLACED ON THE SECRETS not environment secrets
+          CONVEX_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_URL }}
+          CONVEX_SITE_URL: ${{ secrets.NEXT_PUBIC_CONVEX_SITE_URL }}
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOYMENT}}
