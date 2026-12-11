@@ -16,12 +16,12 @@ export const {
   fetchAuthMutation,
   fetchAuthAction,
 } = convexBetterAuthNextJs({
-  convexUrl: process.env.NEXT_CONVEX_URL!,
-  convexSiteUrl: process.env.NEXT_CONVEX_SITE_URL!,
+  convexUrl: process.env.NEXT_PUBLIC_CONVEX_URL!,
+  convexSiteUrl: process.env.NEXT_PUBLIC_CONVEX_SITE_URL!,
   // Optional, defaults to "/api/auth"
   // PLEASE CHANGE THIS BASE PATH
   basePath: "/api/auth",
 });
 
 
-console.log(`Reading the environment variable ${process.env.NEXT_CONVEX_SITE_URL}`)
+console.log(`Reading the environment variable ${process.env.NEXT_PUBLIC_CONVEX_SITE_URL}`)
