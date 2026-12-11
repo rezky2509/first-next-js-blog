@@ -37,7 +37,14 @@ const nextConfig: NextConfig = {
           hostname: "127.0.0.1",
           protocol:'http',
           port:'3210'
+        },
+        // This is the production 
+        {
+          hostname: process.env.NEXT_PUBLIC_SITE_URL!,
+          protocol:'https',
+          port:''
         }
+
       ],
       // Due to the object storage is store locally, need to add these setting
       // Please disable this when deployment
