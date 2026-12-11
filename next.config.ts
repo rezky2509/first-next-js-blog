@@ -38,8 +38,8 @@ const nextConfig: NextConfig = {
           protocol:'http',
           port:'3210'
         },
-        // This is the production 
         {
+          // This is the production 
           hostname: process.env.NEXT_PUBLIC_SITE_URL!,
           protocol:'https',
           port:''
