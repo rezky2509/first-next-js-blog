@@ -33,4 +33,4 @@ jobs:
         run: |
           if [ -z "$CONVEX_SITE_URL" ]; then echo "CONVEX_SITE_URL is MISSING"; else echo "CONVEX_SITE_URL is set"; fi
         env:
-          CONVEX_SITE_URL: ${{ secrets.NEXT_CONVEX_SITE_URL }}
+          CONVEX_SITE_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_SITE_URL }}
