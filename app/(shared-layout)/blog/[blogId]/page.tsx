@@ -13,6 +13,7 @@ import { cacheLife } from "next/cache"
 import Image from "next/image"
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { connection } from "next/server"
 import { Suspense } from "react"
 
 // Destructure to acess the params key only of type BlogId
@@ -74,7 +75,8 @@ export const generateMetadata = async(
   // then later we can fetch the data based on the post/blog id
   {params}:PostIDRouteProps
 ): Promise<Metadata> =>{
-  "use cache"
+  // "use cache"
+  await connection()
   const {blogId} = await params
   // // Look comment on the getCachedPost
   // since the it only show static, we can use the regular fetch query. 
@@ -228,13 +230,14 @@ const LoadPost = async({params}: PostIDRouteProps
 // if a value is uncontrolled, you must either defer it to request time or explicitly cache it. It can't be prerendered by acciden
 // BUT YOU NEED THE SUSPENSE BOUNDARY to let know this component is dynamic, so it will not prerender the data 
 async function getCachedPost(blogId: Id<'posts'>) {
-  "use cache"
+  // "use cache"
   // Revalidate the stale cache (if time based revalidation)
-  cacheLife('hours')
+  // cacheLife('hours')
   // Revalidate data on-demand (when mutation ocure)
   // Use the cacheTag, once the tag is unique, on every server action that containing the same cacheTag, the data will be revalidate again. 
   // cacheTag('post'). But remeber, you need to add the use server syntax and cachetag on your server action file
   // Then on your server action use the syntax updateTag('uniquetag') . The string must be similar to your server component/client
+  await connection()
   return await fetchQuery(api.posts.getPostById, { postId: blogId })
 }
 
@@ -246,9 +249,10 @@ async function getCachedPost(blogId: Id<'posts'>) {
 
 // Look comment on the getCachedPost
 async function getCachedPreloadedComments(blogId: Id<'posts'>) {
-  "use cache"
+  // "use cache"
   // Always refresh stale data every seconds/hours since comments kept changing
-  cacheLife("minutes")
+  // cacheLife("minutes")
+  await connection()
   return await preloadQuery(api.comments.getCommentsbyPostById, { postId:blogId })
 }
 
