@@ -33,4 +33,4 @@ jobs:
       - name: Check env
         run: test -n "$NEXT_PUBLIC_CONVEX_SITE_URL" && echo "set" || echo "MISSING"
         env:
-            CONVEX_SITE_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_SITE_URL }}
+          NEXT_PUBLIC_CONVEX_SITE_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_SITE_URL }}
