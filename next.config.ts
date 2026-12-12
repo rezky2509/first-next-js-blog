@@ -45,16 +45,10 @@ const nextConfig: NextConfig = {
           port:''
         },
         {
-          // This is the production 
-          hostname: "chatty-caterpillar-312.convex.cloud",
-          protocol:'https'
-        },
-        {
-          // This is the production 
-          hostname: "chatty-caterpillar-312.convex.site",
+          // This is the production (this is for convex file storage)
+          hostname: process.env.NEXT_PUBLIC_CONVEX_URL!.replace("https://",""),
           protocol:'https'
         }
-
       ],
       // Due to the object storage is store locally, need to add these setting
       // Please disable this when deployment
