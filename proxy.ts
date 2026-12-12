@@ -28,5 +28,5 @@ export async function proxy(request: NextRequest){
 export const config = {
     // This are the protected route 
     // user need to be authenticated
-    matcher: ['/create','/blogs']
+    matcher: ['/create']
 }

@@ -133,13 +133,12 @@ const LoadPost = async({params}: PostIDRouteProps
       // You can use the latest fetchAuthQuery, so you dont'need manually to insert the token 
       // The token require because, it need to identify who is the current user
       await fetchAuthQuery(api.presence.getUserId)
-
     ])
 
     // Multi layout authorization 
-    if(!userId){
-      return redirect('/auth/login')
-    }
+    // if(!userId){
+    //   return redirect('/auth/login')
+    // }
 
     // Two approach to cache this SSR,
     // using the Suspense for both the loading post and load comment
