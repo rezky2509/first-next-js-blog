@@ -9,12 +9,14 @@ import { Button } from '../ui/button'
 import { Spinner } from '../ui/spinner'
 import { useParams } from 'next/navigation'
 import { Id } from '@/convex/_generated/dataModel'
-import { Preloaded, useMutation, usePreloadedQuery } from 'convex/react'
+import { Preloaded, useMutation, usePreloadedQuery, useQuery } from 'convex/react'
 import { api } from '@/convex/_generated/api'
 import { toast } from 'sonner'
 import { Avatar, AvatarFallback } from '../ui/avatar'
 import { AvatarImage } from '../ui/avatar'
 import { Separator } from '../ui/separator'
+import { fetchAuthQuery } from '@/lib/auth-server'
+import { useAuthQuery } from 'better-auth/client'
 
 
 // Error Message from Tanstack Form 
@@ -43,6 +45,7 @@ const CommentSection = (props: {
     // it need to be id from posts because it need to fetch from the post id
     // Remember the naming postId must match the folder naming scheme for dynamic routing
     const params = useParams<{blogId: Id<'posts'>}>()
+    // Get the user id 
 
     // Ways to load the comment and keeping the subscribe mechanism
     // Option 1
@@ -61,6 +64,9 @@ const CommentSection = (props: {
 
     // Mutating the data(if comment were submitted)
     const createComment = useMutation(api.comments.createComment)
+
+    // get the user data that is loggedin
+    const userID = useQuery(api.presence.getUserId)
 
     const form = useForm({
         defaultValues:{
@@ -85,7 +91,7 @@ const CommentSection = (props: {
 
   return (
     <>
-        <Card>
+        <Card className='rounded-md'>
             {/* Make it inline  */}
             <CardHeader className='flex flex-row items-center gap-2 border-b'>
                 <MessageSquare className='size-5'/>
@@ -121,37 +127,44 @@ const CommentSection = (props: {
                 ))}
             </section>
             <CardContent>
-                <form 
-                className='mt-5'
-                onSubmit={(e)=>{
-                    e.preventDefault()
-                    form.handleSubmit()
-                }}
-                >
-                    
-                <form.Field
-                name="body">
-                {(field)=>                    
-                    <div>
-                            {/* Render the error  */}
-                            <FieldInfo field={field}/>
-                            <Textarea
-                            value={field.state.value}
-                            aria-invalid={field.state.meta.errors.length>0}
-                            onChange={(e)=>field.handleChange(e.target.value)}
-                            placeholder='Write a comment...'
-                            className='rounded-md'/>
-                    </div> }
-                </form.Field>
+                {userID ? (
+                    <form 
+                    className='mt-5'
+                    onSubmit={(e)=>{
+                        e.preventDefault()
+                        form.handleSubmit()
+                    }}
+                    >
+                        
+                    <form.Field
+                    name="body">
+                    {(field)=>                    
+                        <div>
+                                {/* Render the error  */}
+                                <FieldInfo field={field}/>
+                                <Textarea
+                                value={field.state.value}
+                                aria-invalid={field.state.meta.errors.length>0}
+                                onChange={(e)=>field.handleChange(e.target.value)}
+                                placeholder='Write a comment...'
+                                className='rounded-md'/>
+                        </div> }
+                    </form.Field>
 
-                <form.Subscribe selector={(state) => [state.isSubmitting]}>
-                    {([isSubmitting]) => (
-                        <Button type="submit" disabled={isSubmitting} className="mt-4 rounded-md">
-                            {isSubmitting ? <Spinner /> : "Post Comment"}
-                        </Button>
-                    )}
-                </form.Subscribe>
-                </form>
+                    <form.Subscribe selector={(state) => [state.isSubmitting]}>
+                        {([isSubmitting]) => (
+                            <Button type="submit" disabled={isSubmitting} className="mt-4 rounded-md">
+                                {isSubmitting ? <Spinner /> : "Post Comment"}
+                            </Button>
+                        )}
+                    </form.Subscribe>
+                    </form>
+                ): (
+                    <div className='text-center'>
+                    <p className='text-xs text-muted-foreground'>Please Login to comment</p>       
+                    </div>
+                )}
+
             </CardContent>
         </Card>
     </>
