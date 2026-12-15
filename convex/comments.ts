@@ -56,3 +56,40 @@ export const getCommentsbyPostById = query({
         return data
     }
 })
+
+
+export const deleteCommentsbyPostIdAndUserId = mutation({
+    args:{
+        // We only need the comment ID
+        authorId: v.string(),
+        _id: v.id("comments")
+    },  
+    handler: async(ctx,args)=>{
+
+        // Read the current logged in user 
+        // TO prevent spoofing or random user deleting other people's comment
+        const user = await authComponent.safeGetAuthUser(ctx)
+
+        if(!user){
+            throw new ConvexError('Not Authenticated to do so')
+        }
+
+        if(args.authorId != user._id){
+            throw new ConvexError('You are not allowed to delete others comments')
+        }
+
+        const comment = await ctx.db.query('comments')
+        .filter(
+            (q)=>
+                // The first params must match from the column
+                // Second param from arguments
+                q.eq(q.field('_id'),args._id)
+        ).collect()
+
+        if(!comment){
+            throw new ConvexError('Comment not found')
+        }
+
+        await ctx.db.delete(args._id)
+    }
+})

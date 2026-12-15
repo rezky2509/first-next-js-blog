@@ -23,14 +23,14 @@ export const Navbar = () => {
     <nav className="w-full py-5 flex items-center justify-between">
         <div className="flex items-center gap-8">
             <Link href="/"><h1 className="text-3xl text-primary font-bold">
-                Next<span>Pro</span>
+                Next<span>Noob</span>
                 </h1>
             </Link>
             <div className="flex items-center gap-2">
                 {/* Using route */}
                 <Link className={buttonVariants({variant: "link"})} href="/">Home</Link>
                 <Link className={buttonVariants({variant: "link"})} href="/blogs">Blog</Link>
-                <Link className={buttonVariants({variant: "link"})} href="/create">Create</Link>
+                {isAuthenticated ? (<Link className={buttonVariants({variant: "link"})} href="/create">Create</Link>) : (null)}
             </div>
         </div>
 
