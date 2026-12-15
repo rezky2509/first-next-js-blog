@@ -1,7 +1,7 @@
 "use client"
 
 import { Card, CardContent, CardHeader } from '../ui/card'
-import { MessageSquare } from 'lucide-react'
+import { MessageSquare, Trash } from 'lucide-react'
 import { AnyFieldApi, useForm } from '@tanstack/react-form'
 import { commentSchema } from '@/app/schemas/comment'
 import { Textarea } from '../ui/textarea'
@@ -15,8 +15,10 @@ import { toast } from 'sonner'
 import { Avatar, AvatarFallback } from '../ui/avatar'
 import { AvatarImage } from '../ui/avatar'
 import { Separator } from '../ui/separator'
-import { fetchAuthQuery } from '@/lib/auth-server'
-import { useAuthQuery } from 'better-auth/client'
+import { Dialog, DialogContent, DialogHeader, DialogTrigger,DialogDescription, DialogFooter } from '../ui/dialog'
+import { useTransition } from 'react'
+// import { fetchAuthQuery } from '@/lib/auth-server'
+// import { useAuthQuery } from 'better-auth/client'
 
 
 // Error Message from Tanstack Form 
@@ -68,6 +70,8 @@ const CommentSection = (props: {
     // get the user data that is loggedin
     const userID = useQuery(api.presence.getUserId)
 
+    const deleteComment = useMutation(api.comments.deleteCommentsbyPostIdAndUserId)
+
     const form = useForm({
         defaultValues:{
             body:'',
@@ -89,6 +93,35 @@ const CommentSection = (props: {
         }
     })
 
+    type RemoveCommentArgument =  {
+        authorId: string,
+        _id: Id<"comments">,
+    }
+
+    // using UseTransition hook
+    //  is a React Hook that lets you render parts of the UI in the 
+    // background without blocking user interactions
+    // isDeleting will return boolean
+    // true value when running the code 
+    // false value when completed the code
+    const [isDeleting,startTransition] = useTransition()
+
+    async function removeComment(data: RemoveCommentArgument){
+        console.log(data)
+        // Do not fetch the current user comment where potential spoofing can occure 
+
+        startTransition(async()=>{
+            await new Promise((resolver)=>setTimeout(resolver,500))
+            try{
+                await deleteComment(data)
+                toast.success('Comment deleted')
+            }catch(error){
+                console.log(error)
+                toast.error('Failed to delete comment')
+            }
+        })
+    }
+
   return (
     <>
         <Card className='rounded-md'>
@@ -97,28 +130,71 @@ const CommentSection = (props: {
                 <MessageSquare className='size-5'/>
                 <h2 className='text-xl font-bold'>{data?.length} Comments</h2>
             </CardHeader>
+            {/* This is the profile, date and profile picture */}
             <section>
                 {data?.map((comment)=>(
                     <div className='m-5' key={comment._id}>
                         {/* Use flex so that it is flexible  */}
-                        <div className='flex items-center gap-3'>
-                            <Avatar className="size-10">
-                                <AvatarImage src={`https://avatar.vercel.sh/${comment.authorName}`}
-                                alt={comment.authorName}
-                                />
-                                <AvatarFallback>
-                                   {comment.authorName.slice(0,2).toUpperCase()}
-                                </AvatarFallback>
-                            </Avatar>
-                            <div className='mt-[-8]'>
-                                <h3 className='font-bold text-md col-start-2'>{comment.authorName}</h3>
-                                <p className='text-[10px] text-muted-foreground'>{new Date(comment._creationTime).toLocaleDateString(undefined,{
-                                    day: "numeric",
-                                    month: "long",
-                                    year:"numeric"
-                                })}</p>
+                        <div className='grid grid-cols-2'>
+                            <div className='flex items-center gap-3'>
+                                <Avatar className="size-10">
+                                    <AvatarImage src={`https://avatar.vercel.sh/${comment.authorName}`}
+                                    alt={comment.authorName}
+                                    />
+                                    <AvatarFallback>
+                                    {comment.authorName.slice(0,2).toUpperCase()}
+                                    </AvatarFallback>
+                                </Avatar>
+                                <div className='mt-[-8]'>
+                                    <h3 className='font-bold text-md col-start-2'>{comment.authorName}</h3>
+                                    <p className='text-[10px] text-muted-foreground'>{new Date(comment._creationTime).toLocaleDateString(undefined,{
+                                        day: "numeric",
+                                        month: "long",
+                                        year:"numeric"
+                                    })}</p>
+                                </div>
+                            </div>
+                            <div className='flex item justify-end'>
+                                {userID ? (
+                                // Then check if the comment belong to the current user
+                                <>
+                                    {comment.authorId == userID ? (
+                                            <Dialog>
+                                                <DialogTrigger>
+                                                    <Trash className='cursor-pointer'/>
+                                                </DialogTrigger>
+                                                <DialogContent className="rounded-md">
+                                                    <DialogHeader>
+                                                        Dare you delete this ?
+                                                    </DialogHeader>
+                                                    <DialogDescription>
+                                                        {comment.body}
+                                                    </DialogDescription>
+                                                    {/* Dialog footer had set default is flex felx-col-reverse
+                                                    meaning, the flexing set is reverse meaning it starting from the right not left */}
+                                                    <DialogFooter className='items-center sm:justify-center'>
+                                                            <Button
+                                                            disabled={isDeleting}
+                                                            variant={"destructive"}
+                                                            onClick={()=>{
+                                                                removeComment(
+                                                                    {
+                                                                        _id: comment._id,
+                                                                        authorId: comment.authorId  
+                                                                    }
+                                                            )
+                                                            }}    
+                                                            className="cursor-pointer rounded-md bg-destructive text-white dark:bg-destructive dark:hover:bg-destructive/90">
+                                                            {isDeleting ? <Spinner/>: 'Delete'}</Button>
+                                                    </DialogFooter>
+                                                </DialogContent>
+                                            </Dialog>
+                                    ): null}
+                                </>
+                                ) : null}
                             </div>
                         </div>
+
                         <div className='mt-5 mb-2'>
                             <p className='text-sm text-foreground'>{comment.body}</p>       
                         </div>
@@ -126,6 +202,9 @@ const CommentSection = (props: {
                     </div>
                 ))}
             </section>
+            {/* This is the comment */}
+
+            {/* Comment Section */}
             <CardContent>
                 {userID ? (
                     <form 
@@ -135,7 +214,6 @@ const CommentSection = (props: {
                         form.handleSubmit()
                     }}
                     >
-                        
                     <form.Field
                     name="body">
                     {(field)=>                    
@@ -161,7 +239,7 @@ const CommentSection = (props: {
                     </form>
                 ): (
                     <div className='text-center'>
-                    <p className='text-xs text-muted-foreground'>Please Login to comment</p>       
+                        <p className='text-xs text-muted-foreground'>Please Login to comment</p>       
                     </div>
                 )}
 
