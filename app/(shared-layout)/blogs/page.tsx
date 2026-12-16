@@ -102,6 +102,7 @@ async function LoadBlogList(){
     //   expire: 86400, // 1 day until expired
     // })
     await connection()
+    // Updated
     const data = await fetchQuery(
         api.posts.getPosts,
         {
