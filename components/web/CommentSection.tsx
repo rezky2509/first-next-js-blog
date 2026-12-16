@@ -107,7 +107,6 @@ const CommentSection = (props: {
     const [isDeleting,startTransition] = useTransition()
 
     async function removeComment(data: RemoveCommentArgument){
-        console.log(data)
         // Do not fetch the current user comment where potential spoofing can occure 
 
         startTransition(async()=>{
@@ -117,7 +116,7 @@ const CommentSection = (props: {
                 toast.success('Comment deleted')
             }catch(error){
                 console.log(error)
-                toast.error('Failed to delete comment')
+                toast.error(`Failed to delete comment \n ${error}` )
             }
         })
     }

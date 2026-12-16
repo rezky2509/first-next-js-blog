@@ -1,6 +1,28 @@
 import { CapabilitiesBento } from "@/components/web/Capabilities";
 import { HeroSection } from "@/components/web/HeroSection";
 import { StackArchitecture } from "@/components/web/StackArchitecture";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://nextnoob.okayke.workers.dev/'), // Resolves relative OG image URLs
+  title: {
+    default: 'Next Noob',
+    template: '%s | My App', // Child pages become "About | My App"
+  },
+  icons:{
+    icon:'/public/nextnoob.png'
+  },
+  description: 'A clear, concise summary of your application.',
+  openGraph: {
+    title: 'Next Noob',
+    description: 'A clear, concise summary of your application.',
+    url: 'https://nextnoob.okayke.workers.dev/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+}
 
 export default function Home() {
   return (

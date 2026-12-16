@@ -3,6 +3,9 @@ https://docs.convex.dev/quickstart/nextjs
 
 It is recommended to start on local development first not on cloud. 
 
+Alway run 
+bunx convex deploy
+This is to ensure the function that you newly written is push to the cloud 
 
 To run, use bunx convex dex 
 This to run the BAAS 

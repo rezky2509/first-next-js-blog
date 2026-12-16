@@ -21,6 +21,12 @@ export const createAuth = (ctx: GenericCtx<DataModel>) => {
       enabled: true,
       requireEmailVerification: false,
     },
+    socialProviders:{
+      github:{
+        clientId: process.env.GHB_CLIENT_ID!,
+        clientSecret: process.env.GHB_CLIENT_SECRET!
+      },
+    },
     plugins: [
       // The Convex plugin is required for Convex compatibility
       convex({ authConfig }),

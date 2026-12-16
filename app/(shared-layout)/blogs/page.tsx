@@ -1,5 +1,5 @@
-import { buttonVariants } from '@/components/ui/button'
-import { Card, CardContent, CardFooter,CardHeader } from '@/components/ui/card'
+// import { buttonVariants } from '@/components/ui/button'
+import { Card, CardContent,CardHeader } from '@/components/ui/card'
 import { api } from '@/convex/_generated/api'
 import { fetchQuery } from 'convex/nextjs'
 
@@ -101,7 +101,6 @@ async function LoadBlogList(){
     //   revalidate: 7200, // 2 hours until revalidated
     //   expire: 86400, // 1 day until expired
     // })
-
     await connection()
     const data = await fetchQuery(
         api.posts.getPosts,
@@ -120,48 +119,41 @@ async function LoadBlogList(){
 
     return (
         <>           
-        <div className='grid gap-6 md:grid-cols-2 lg:grids-cols-3'>
-                {data?.map((post)=>(
-                    // <p >{post.title}</p>    
-                    <Card key={post._id} className='rounded-md pt-0'>
-                        <div className='h-48 w-full overflow-hidden relative'>
-                            {/* Adding relative means that it should be relative to the div */}
-                             {/* places an element relative to its normal starting spot in the document flow without affecting the layout of surrounding  */}
+        <div className='grid gap-6 md:grid-cols-1 lg:grids-cols-1'>
+            {data?.map((blog)=>(
+            <Card key={blog._id}>
+                <CardContent>
+                    <div className='flex grid-cols-2'>
+                        <div className='relative'>
                             <Image
-                                src={post.imageUrl ?? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSADEvqxLj9Jo5KUgJU8__Rq9RrzgfA9CDfSg35aPlPmQ&s"}
+                                src={blog.imageUrl ?? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSADEvqxLj9Jo5KUgJU8__Rq9RrzgfA9CDfSg35aPlPmQ&s"}
                                 alt=''
                                 // Width property is required but you can choose two option 
                                 // either fixed widht or height or using the fill 
                                 // The fill will automatically fill in the size of the parent tag
-                                // width={500}
-                                // height={800}
+                                width={200}
+                                height={200}
                                 // fill props to ensure that it can fill the size of the card
-                                fill
+                                // fill
                                 // tailwind css where it does not strecth or shrink
                                 className='object-cover'
                             />
                         </div>
-                        <CardContent>
-                            <Link href={`/blog/${post._id}`}>
-                                <h1 className='text-2xl font-bold text-primary'>{post.title}</h1>
+                        <div className='p-5'>
+                            <div className='flex justify-start font-bold text-xl'>
+                            <Link href={`/blog/${blog._id}`}>
+                                <h1 className='text-2xl font-bold text-primary transition-transform duration-200 group-hover/card:translate-x-2'>{blog.title}</h1>
                                 {/* line-clamp-3 maximum number of line of p is 3 */}
-                                <p className='text-muted-foreground line-clamp-3'>{post.body}</p>
+                                <p className='text-muted-foreground line-clamp-3 text-sm'>{blog.body}</p>
                             </Link>
-                        </CardContent>
-                        <CardFooter>
-                            <Link
-                                className={buttonVariants(({
-                                    className:'w-full rounded-xl'
-                                }))}
-                                href={`/blog/${post._id}`}
-                            >Read More</Link>
-                        </CardFooter>
-                    </Card> 
-                ))}
-            </div>
-            {/* <div className='flex items-center mt-10 mr-2'>
-                <PaginationWithLinks page={1} totalCount={data.length} navigationMode="router" pageSize={2}/>
-            </div> */}
+                            </div>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+            ))}
+
+        </div>  
         </>
     )
 
@@ -169,22 +161,21 @@ async function LoadBlogList(){
 
 function SkeletonLoading(){
     return (
-        <div className='grid gap-6 md:grid-cols-3 lg:grid-cols-3'>
+        <div className='grid gap-6'>
             {/* Mimick to load 3 array of element */}
-            {[...Array(3)].map((key,index)=>(
+            {[...Array(2)].map((index,key)=>(
                 // return as JSX
-                <div key={index} className='flex flex-col space-y-3'>
-                <Card className="w-full max-w-xs rounded-md">
-                    <CardHeader>
-                        <Skeleton className="aspect-video w-full" />
-                    </CardHeader>
-                    <CardContent>
-                        <Skeleton className="h-4 w-1/2 text-center" />
-                        <Separator/>
-                        <Skeleton className="h-4 w-full" />
+                <Card key={key} className="w-full max-w-xs rounded-md">
+                    <CardContent className='flex items-center gap-5'>   
+                               {/* tHE Image */}
+                        <Skeleton className="aspect-video h-[200px] w-[200px] shrink-0" />
+                        <div className='flex-1'>
+                            <Skeleton className="h-6 w-full space-y-6" />
+                            <Skeleton className="h-4 w/12 mt-2" />
+                            <Skeleton className="h-4 w-4/5" />
+                        </div>
                     </CardContent>
                 </Card>
-                </div>
             ))}
         </div>
     )
