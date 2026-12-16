@@ -6,9 +6,11 @@ import { authClient } from "@/lib/auth-client"
 import { Card,CardHeader,CardTitle,CardDescription,CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { Separator } from '@/components/ui/separator'
 import { useRouter } from "next/navigation"
 import { toast } from 'sonner'
 import { Spinner } from "@/components/ui/spinner"
+import OAuthSignUp from '@/components/web/OAuthSignUp'
 
 
 function FieldInfo({field}:{field: AnyFieldApi}){
@@ -131,6 +133,10 @@ const LoginPage = () => {
                       )}
                   </form.Subscribe>
                   </form>
+
+                  <Separator className="mt-5"/>
+                  <h4 className='flex justify-center pt-2'>or login with</h4>
+                  <OAuthSignUp/>
 
                   {/* https://react.dev/reference/react/useTransition */}
                   {/* You can use useTransition hook to render ui on the background while waiting authorization from convex to checking to finish the  */}
