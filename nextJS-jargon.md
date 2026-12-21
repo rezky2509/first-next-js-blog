@@ -203,3 +203,34 @@ SIMPLIFY CACHE COMPONENT TERMS
 Non-deterministic (randomID()) code can't be silently prerendered into the static shell, because every visitor would get the same frozen value.
 connection() is how you say "this must be different per request, so defer it and stream it in."
 use cache is how you say "freezing this value is fine, and here's how often to refresh it."
+
+Reading the url params on client server render
+using the hook useSearch params, since the option 
+BUT, you neeed to use the Suspense because 
+NEXT JS unable to read the URL Params during pre-render
+hence, it need to wait  that's why using uses suspense is required. 
+// Can only read the useSarchparams AFTER RENDERED
+// Prerendering happens during the production build, 
+// before the browser loads the page.
+// At that time, Next.js does not know the URLs query parameters, 
+// such as ?token=abc.
+
+For example, 
+On the default component
+  <!-- <div className='flex min-h-screen items-center justify-center px-4 py-6'>
+  <!-- Just wrap the main component inside of it  -->
+    <Suspense fallback={<Spinner className='animate-spin'/>}>
+    {/* The Main content */}
+      <ResetPasswordContent/>
+    </Suspense> -->
+
+Then create a jsx component INLINe 
+functtion ResetPasswordContent {
+  //then read the url params heree
+    const searchParams = useSearchParams()
+  const token = searchParams.get('token')
+  const error = searchParams.get('error')
+  
+  then pass the params to another inline componetn 
+  <!-- <Child token={token}> -->
+}

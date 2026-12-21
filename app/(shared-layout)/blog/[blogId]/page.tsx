@@ -12,6 +12,7 @@ import { Metadata } from "next"
 // import { cacheLife } from "next/cache"
 import Image from "next/image"
 import Link from "next/link"
+import { notFound } from "next/navigation"
 // import { redirect } from "next/navigation"
 import { connection } from "next/server"
 import { Suspense } from "react"
@@ -106,6 +107,12 @@ const LoadPost = async({params}: PostIDRouteProps
       // but, it require time to READ the params value
       // passing props can be done synchronous while reading the object or props params (from the url) need to be asynchronous
     const {blogId}  = await params
+
+    // Check the params because it is type safe 
+    // because, the id is not string, it is a special id from convex 
+    if(blogId !== typeof blogId){
+      notFound()
+    }
 
     // Not hooks
     // Since this can take time, 
