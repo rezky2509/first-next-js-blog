@@ -2,7 +2,7 @@
 
 import { motion,useScroll,useTransform } from "motion/react";
 import { useRef } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import {LIVE_APP_URL} from '../components/blogShowcase';
 
@@ -79,7 +79,7 @@ export default function Custom404(){
           transition={{delay: 0.65, duration: 0.6, ease: EASE_OUT_EXPO}}
           className="relative mt-8 max-w-xl font-sans text-base sm:text-lg text-muted-foreground leading-relaxed"
         >
-            The page you are looking either doesn't exist or had been moved.
+            The page you are looking either doesn&apos;t exist or had been moved.
         </motion.p>
 
         <motion.div
