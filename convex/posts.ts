@@ -126,11 +126,24 @@ export const getPostById = query({
   args:{
     // Receive the ID
     // refer from the post table
-    postId: v.id('posts')
+    // Due to this value is from url params, 
+    // need to receive as string. 
+    postId: v.string()
+    // postId: v.id('posts')
   },
   handler: async(ctx,args)=>{
+
+    // check the postId validity
+    // Only return null value
+    // // string in → ID out (or null if the string isn't a valid ID)
+    // if valid, it will return the original id that is receive as argument 
+    const postId = ctx.db.normalizeId("posts",args.postId)
+    if(postId === null){
+      // throw new ConvexError('Post ID is not valid')
+      return null
+    }
     // args is from the id
-    const post = await ctx.db.get(args.postId)
+    const post = await ctx.db.get(postId)
     // this post can be null if postid is not found
 
     if(!post){

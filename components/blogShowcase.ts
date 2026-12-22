@@ -40,7 +40,7 @@ export interface OnlineReader {
   activity: 'Reading' | 'Typing comment';
 }
 
-export const LIVE_APP_URL = 'https://nextnoob.okayke.workers.dev/';
+export const LIVE_APP_URL = 'https://nextnoob.polahjak.web.id';
 
 export const HERO_IMAGE = {
   src: '/src/assets/images/hero_editorial_workspace_1797309932211.jpg',

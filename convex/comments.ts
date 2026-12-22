@@ -40,6 +40,13 @@ export const getCommentsbyPostById = query({
         postId: v.id("posts")
     },
     handler: async(ctx,args)=>{
+
+        // Check the postID
+        const isIdValid =  ctx.db.normalizeId('posts',args.postId)
+        if(isIdValid === null){
+            throw new ConvexError('Post ID is not valid')
+        }
+
         // Fetch data from comment table
         const data = await ctx.db
         .query("comments")

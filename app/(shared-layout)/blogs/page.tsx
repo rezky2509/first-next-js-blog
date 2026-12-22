@@ -1,5 +1,5 @@
 // import { buttonVariants } from '@/components/ui/button'
-import { Card, CardContent,CardHeader } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { api } from '@/convex/_generated/api'
 import { fetchQuery } from 'convex/nextjs'
 
@@ -9,7 +9,6 @@ import { Suspense } from 'react'
 
 import { Skeleton } from '@/components/ui/skeleton'
 // import { cacheLife } from 'next/cache'
-import { Separator } from '@base-ui/react/separator'
 import { Metadata } from 'next'
 import { connection } from 'next/server'
 
@@ -102,6 +101,7 @@ async function LoadBlogList(){
     //   expire: 86400, // 1 day until expired
     // })
     await connection()
+    // Updated
     const data = await fetchQuery(
         api.posts.getPosts,
         {

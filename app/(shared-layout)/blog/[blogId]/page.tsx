@@ -12,6 +12,7 @@ import { Metadata } from "next"
 // import { cacheLife } from "next/cache"
 import Image from "next/image"
 import Link from "next/link"
+import { notFound } from "next/navigation"
 // import { redirect } from "next/navigation"
 import { connection } from "next/server"
 import { Suspense } from "react"
@@ -27,7 +28,11 @@ interface PostIDRouteProps {
     // The type need to match with the args from convex 
     // definition
     // and it is as generic of type post
-    blogId:Id<'posts'>
+    // blogId:Id<'posts'>
+    blogId: string
+    // Due to the params is strictly type of ID of Convex,
+    // if a random value entered, it will throw an error.
+    // hence receive it first as raw string first
   }>
 }
 // interface BlogIdProps {
@@ -49,6 +54,7 @@ interface PostIDRouteProps {
 const BlogDetailsPage = (
   {params}: PostIDRouteProps
 ) => {
+
   return (
     <>
     {/* <div>Hello from the blog details page</div>
@@ -78,16 +84,19 @@ export const generateMetadata = async(
   // "use cache"
   await connection()
   const {blogId} = await params
+  
   // // Look comment on the getCachedPost
   // since the it only show static, we can use the regular fetch query. 
+  // Seems like, we have to check the id post on the backend side
   const post = await fetchQuery(api.posts.getPostById,{postId: blogId})
   // The main reason it need to be cache because 
   // Convex call is uncached, that's why the meta data can be possibly empty
   if(!post){
-    return {
-      // Press ctrl+spacebar to view recommended returnn 
-        title: "Not found"
-    }
+    notFound()
+    // return {
+    //   // Press ctrl+spacebar to view recommended returnn 
+    //     title: "Not found"
+    // }
   }
   return {
     title:post.title,
@@ -99,7 +108,8 @@ export const generateMetadata = async(
 // argument—not the individual prop value directly.
 // params itself is treated as runtime data.
 // Because BlogDetailsPage awaits params before returning JSX, Next.js hits runtime data outside <Suspense> and cannot prerender the page shell.
-const LoadPost = async({params}: PostIDRouteProps
+const LoadPost = async(
+  {params}: PostIDRouteProps
 ) => {
       // Using destructure to fetch the key of blogid only
       // This need to be promise because it need to READ. If Passing, it does not require to be asynchronous
@@ -107,6 +117,12 @@ const LoadPost = async({params}: PostIDRouteProps
       // passing props can be done synchronous while reading the object or props params (from the url) need to be asynchronous
     const {blogId}  = await params
 
+    // Check the params because it is type safe 
+    // because, the id is not string, it is a special id from convex 
+
+    // FIRST CHECK, 
+    // CHECK THE ID IS VALID OR NOT 
+    
     // Not hooks
     // Since this can take time, 
     // const post = await getCachedPost(blogId)
@@ -120,26 +136,29 @@ const LoadPost = async({params}: PostIDRouteProps
     // loaded, it will pass the preloaded comments to the CommentSection
     // const preloadedComments = await getCachedPreloadedComments(blogId)
 
+    // Check post validity
+    const post = await getCachedPost(blogId)
+    if(post===null)return notFound()
+
 
     // Need to get the current loggedIn user // because the presence feature need the userId to track the online status
     // const token = await getToken()
     
-
     // We can optimized it by running as promise instead sequentially, 
-    const [post,preloadedComments,userId] = await Promise.all([
-       getCachedPost(blogId),
-       getCachedPreloadedComments(blogId),
+    // Only run this if the post id from params is valid
+    const [preloadedComments,userId] = await Promise.all([  
+      getCachedPreloadedComments(post._id),
       //  await fetchQuery(api.presence.getUserId,{},{token})
       // You can use the latest fetchAuthQuery, so you dont'need manually to insert the token 
       // The token require because, it need to identify who is the current user
       await fetchAuthQuery(api.presence.getUserId)
     ])
-
     // Multi layout authorization 
     // if(!userId){
     //   return redirect('/auth/login')
     // }
-
+    // if post is not valid, return not found
+    
     // Two approach to cache this SSR,
     // using the Suspense for both the loading post and load comment
     // BlogDetailsPage stays synchronous and forwards the params Promise into <Sse>uspen
@@ -148,16 +167,7 @@ const LoadPost = async({params}: PostIDRouteProps
     // LoadComments is an async Server Component
     // (just like LoadPost) that runs await params and await preloadQuery(...) inside its own <Suspense> boundary.s
 
-    if(!post){
-      return(
-        <div>
-          <h1 className="text-6xl font-extrabold text-red-500 p-20">
-            Post not found
-          </h1>
-        </div>
-      )
-    }
-
+  
   return (
   <>
         <Link className={buttonVariants(
@@ -228,7 +238,10 @@ const LoadPost = async({params}: PostIDRouteProps
 // 2. using await connection(), during pre-render, this will skip told server do not render it, once it actually arrive at the client, then run this code. 
 // if a value is uncontrolled, you must either defer it to request time or explicitly cache it. It can't be prerendered by acciden
 // BUT YOU NEED THE SUSPENSE BOUNDARY to let know this component is dynamic, so it will not prerender the data 
-async function getCachedPost(blogId: Id<'posts'>) {
+// async function getCachedPost(blogId: Id<'posts'>) {
+async function getCachedPost(blogId: string) {
+  // Params receive as string first.
+  // if the post/blog id is valid, then pas it as blog id
   // "use cache"
   // Revalidate the stale cache (if time based revalidation)
   // cacheLife('hours')
@@ -238,6 +251,7 @@ async function getCachedPost(blogId: Id<'posts'>) {
   // Then on your server action use the syntax updateTag('uniquetag') . The string must be similar to your server component/client
   await connection()
   return await fetchQuery(api.posts.getPostById, { postId: blogId })
+
 }
 
 // Why Math.random can cause unstable during pre-render and causes hydration issue 
@@ -247,6 +261,8 @@ async function getCachedPost(blogId: Id<'posts'>) {
 // React expects consistency, not "harder" work.
 
 // Look comment on the getCachedPost
+// Due to the nature that the blog id (a convex id) can be varies, received it as string 
+// async function getCachedPreloadedComments(blogId: Id<'posts'>) {
 async function getCachedPreloadedComments(blogId: Id<'posts'>) {
   // "use cache"
   // Always refresh stale data every seconds/hours since comments kept changing

@@ -4,7 +4,7 @@ import { StackArchitecture } from "@/components/web/StackArchitecture";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nextnoob.okayke.workers.dev/'), // Resolves relative OG image URLs
+  metadataBase: new URL('https://nextnoob.polahjak.web.id'), // Resolves relative OG image URLs
   title: {
     default: 'Next Noob',
     template: '%s | My App', // Child pages become "About | My App"
@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   icons:{
     icon:'/public/nextnoob.png'
   },
-  description: 'A clear, concise summary of your application.',
+  description: 'The most noob thing that i did. Lolz',
   openGraph: {
     title: 'Next Noob',
-    description: 'A clear, concise summary of your application.',
-    url: 'https://nextnoob.okayke.workers.dev/',
+    description: 'The most noob thing that i did. Lolz',
+    url: 'https://nextnoob.polahjak.web.id/',
   },
   robots: {
     index: true,

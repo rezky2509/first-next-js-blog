@@ -13,7 +13,8 @@ export type SupportedOAuthProvider = (typeof SUPPORTED_OAUTH_PROVIDERS)[number]
 
 export const SUPPORTED_OAUTH_PROVIDERS_DETAILS: 
 Record<SupportedOAuthProvider,
-{name: string; Icon: ElementType<ComponentProps<"svg">>}> = {
+{
+    name: string; Icon: ElementType<ComponentProps<"svg">>}> = {
     github:{
         name:"Github",
         Icon: GitHubIcon
