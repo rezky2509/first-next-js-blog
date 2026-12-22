@@ -234,3 +234,6 @@ functtion ResetPasswordContent {
   then pass the params to another inline componetn 
   <!-- <Child token={token}> -->
 }
+
+NOT FOUND PAGE 
+In Next.js App Router, metadata and generateMetadata can only be exported from Server Components — they are not supported in Client Components ("use client").
