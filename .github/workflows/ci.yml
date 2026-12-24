@@ -63,4 +63,6 @@ jobs:
           GHB_CLIENT_ID: ${{ secrets.GHB_CLIENT_ID }}
           GHB_CLIENT_SECRET: ${{ secrets.GHB_CLIENT_SECRET }} 
           NEXT_GOOGLE_SEARCH_CONSOLE: ${{ secrets.NEXT_GOOGLE_SEARCH_CONSOLE }}     
+          NEXT_PUBLIC_SITE_URL: https://nextnoob.polahjak.web.id
+
     
