@@ -11,6 +11,7 @@
 import type * as auth from "../auth.js";
 import type * as comments from "../comments.js";
 import type * as http from "../http.js";
+import type * as postReaction from "../postReaction.js";
 import type * as posts from "../posts.js";
 import type * as presence from "../presence.js";
 import type * as tasks from "../tasks.js";
@@ -25,6 +26,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   comments: typeof comments;
   http: typeof http;
+  postReaction: typeof postReaction;
   posts: typeof posts;
   presence: typeof presence;
   tasks: typeof tasks;

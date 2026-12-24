@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
         },
         {
           // This is the production 
-          hostname: "nextnoob.okayke.workers.dev",
+          hostname: "nextnoob.polahjak.web.id",
           protocol:'https',
           port:''
         },
