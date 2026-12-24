@@ -36,6 +36,8 @@ jobs:
           NEXT_PUBLIC_CONVEX_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_URL }}
           NEXT_PUBLIC_CONVEX_SITE_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_SITE_URL }}
           NEXT_PUBLIC_CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOYMENT}}
+          NEXT_GOOGLE_SEARCH_CONSOLE: ${{ secrets.NEXT_GOOGLE_SEARCH_CONSOLE }}     
+
 
   deploy:
     name: Deploy Tp Cloudflare
@@ -59,5 +61,6 @@ jobs:
           NEXT_PUBLIC_CONVEX_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_URL }}
           NEXT_PUBLIC_CONVEX_SITE_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_SITE_URL }}
           GHB_CLIENT_ID: ${{ secrets.GHB_CLIENT_ID }}
-          GHB_CLIENT_SECRET: ${{ secrets.GHB_CLIENT_SECRET }}
+          GHB_CLIENT_SECRET: ${{ secrets.GHB_CLIENT_SECRET }} 
+          NEXT_GOOGLE_SEARCH_CONSOLE: ${{ secrets.NEXT_GOOGLE_SEARCH_CONSOLE }}     
     
