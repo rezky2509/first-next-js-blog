@@ -181,8 +181,6 @@ export const getPostBySlug = query({
     // postId: v.id('posts')
   },
   handler: async(ctx,args)=>{
-
-
     // Specify posts table
     // return unique because it need to return as one single resutl
     const post = await ctx.db.query('posts').withIndex('by_slug',(q)=>q.eq("slug",args.postSlug)).unique()
