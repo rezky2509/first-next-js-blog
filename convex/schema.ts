@@ -17,15 +17,16 @@ export default defineSchema ({
         // The reasoning is because, it need to be unique prevent clashes
         // You can make optional for the field. 
         // That means, the column can be empty
-        imageStorageId: v.optional(v.id('_storage'))
+        imageStorageId: v.optional(v.id('_storage')),
         // This search index name must be unique
+        slug: v.string()
     }).searchIndex("search_title",{
         // This is the field which will be indexed for full text search.
         searchField:"title"     
     }).searchIndex("search_body",{
         // This is the field which will be indexed for full text search.
         searchField:"body"
-    }),
+    }).index("by_slug",['slug']),
 
     comments: defineTable({
         // kinda similar to a foreign key to the post table
