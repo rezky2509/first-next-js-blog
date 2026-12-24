@@ -33,5 +33,24 @@ export default defineSchema ({
         authorId: v.string(),
         authorName: v.string(),
         body: v.string()
-    })
+    }),
+
+    postReaction: defineTable({
+        blogId: v.id('posts'),
+        emoji: v.string(),
+        count: v.number(),
+        authorId: v.id('user')
+    })    
+    // look value by blogId and sorted it
+    .index("by_blog", ["blogId"])
+    // look value by userid and blogid
+    // sort the entry from blog id then the authorId
+    .index("by_blog_user", ["blogId", "authorId"])
+    // Index as it's name filter to speed up the document queries 
+    // the .index, the first params is what name that you want to search. 
+    // it must be unique (aka the index name)
+    // then the second param is the field you want to search later
+    // so, every ]
+    // Use .index() when your app knows the exact value to look up
+
 })

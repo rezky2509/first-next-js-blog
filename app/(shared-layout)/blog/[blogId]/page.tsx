@@ -72,9 +72,11 @@ const BlogDetailsPage = (
 }
 
 // https://nextjs.org/docs/app/getting-started/metadata-and-og-images#generated-metadata
+// https://nextjs.org/docs/app/api-reference/functions/generate-metadata
 // The Dynamic Metadata 
 // It need to be async
 // It must follow the strict naming convention
+// this will call automatically because there is a naming called generateMetadata
 export const generateMetadata = async(
   // Receive as props in order to fetch the post id
   // It need the post/blog id it need to get the id first 
@@ -100,7 +102,15 @@ export const generateMetadata = async(
   }
   return {
     title:post.title,
-    description: post.body
+    description: post.body,
+    openGraph: {
+      images: [
+        {
+          url: post.imageUrl!,
+          width: 1200, height: 630 
+        }
+      ]
+    }
   }
 }
 
@@ -203,6 +213,8 @@ const LoadPost = async(
               userId={userId}
               /> }
           </div>
+
+          {/* TO load Reaction */}
 
 
           <Separator/>

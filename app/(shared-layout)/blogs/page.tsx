@@ -119,41 +119,37 @@ async function LoadBlogList(){
 
     return (
         <>           
-        <div className='grid gap-6 md:grid-cols-1 lg:grids-cols-1'>
-            {data?.map((blog)=>(
-            <Card key={blog._id}>
-                <CardContent>
-                    <div className='flex grid-cols-2'>
-                        <div className='relative'>
-                            <Image
-                                src={blog.imageUrl ?? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSADEvqxLj9Jo5KUgJU8__Rq9RrzgfA9CDfSg35aPlPmQ&s"}
-                                alt=''
-                                // Width property is required but you can choose two option 
-                                // either fixed widht or height or using the fill 
-                                // The fill will automatically fill in the size of the parent tag
-                                width={200}
-                                height={200}
-                                // fill props to ensure that it can fill the size of the card
-                                // fill
-                                // tailwind css where it does not strecth or shrink
-                                className='object-cover'
-                            />
-                        </div>
-                        <div className='p-5'>
-                            <div className='flex justify-start font-bold text-xl'>
-                            <Link href={`/blog/${blog._id}`}>
-                                <h1 className='text-2xl font-bold text-primary transition-transform duration-200 group-hover/card:translate-x-2'>{blog.title}</h1>
-                                {/* line-clamp-3 maximum number of line of p is 3 */}
-                                <p className='text-muted-foreground line-clamp-3 text-sm'>{blog.body}</p>
-                            </Link>
-                            </div>
-                        </div>
+            <div className='grid gap-6'>
+            {data?.map((blog) => (
+                <Card key={blog._id} className='p-3'>
+                <CardContent className='flex flex-col gap-4 p-0 sm:flex-row sm:items-start'>
+                {/* aspect-[1200/630] locks the ratio of width to height at about 1.9 to 1. The square brackets let you use a custom value. At 240px wide, the box is 126px tall.
+                w-full sets width: 100%, so the box fills the width of the card. Since the height follows from the ratio, it scales with it.
+                shrink-0 sets flex-shrink: 0, which stops flexbox from squeezing the box when the text next to it needs room. */}
+                    <div className='relative aspect-[1200/630] w-full shrink-0 overflow-hidden rounded-lg sm:w-60'>
+                    <Image
+                        src={blog.imageUrl ?? 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSADEvqxLj9Jo5KUgJU8__Rq9RrzgfA9CDfSg35aPlPmQ&s'}
+                        alt={blog.title}
+                        fill
+                        sizes='(max-width: 640px) 100vw, 240px'
+                        className='object-cover'
+                    />
+                    </div>
+
+                    <div className='min-w-0 flex-1'>
+                    <Link href={`/blog/${blog._id}`}>
+                        <h2 className='line-clamp-3 text-xl font-bold text-primary transition-transform duration-200 group-hover/card:translate-x-2'>
+                        {blog.title}
+                        </h2>
+                        <p className='line-clamp-3 text-sm text-muted-foreground'>
+                        {blog.body.slice(0, 100)}...
+                        </p>
+                    </Link>
                     </div>
                 </CardContent>
-            </Card>
+                </Card>
             ))}
-
-        </div>  
+            </div>
         </>
     )
 
