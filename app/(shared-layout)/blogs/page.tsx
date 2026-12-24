@@ -137,7 +137,9 @@ async function LoadBlogList(){
                     </div>
 
                     <div className='min-w-0 flex-1'>
-                    <Link href={`/blog/${blog._id}`}>
+                    {/* <Link href={`/blog/${blog._id}`}> */}
+                    {/* Using slug */}
+                        <Link href={`/blog/${blog.slug}`}>     
                         <h2 className='line-clamp-3 text-xl font-bold text-primary transition-transform duration-200 group-hover/card:translate-x-2'>
                         {blog.title}
                         </h2>

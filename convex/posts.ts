@@ -43,7 +43,14 @@ export const createPost = mutation({
             title: args.title,
             body: args.body,
             authorId: user._id,
-            imageStorageId: args.imageStorageId
+            imageStorageId: args.imageStorageId,
+            slug:args.title
+            .toLocaleLowerCase()
+            .trim()
+            .replaceAll(/[^a-z0-9\s-]/g, '')  //remove symbols
+            .replaceAll(/[\s-]+/g, '-') //remove spaces or hypns to become one hypens
+            .replaceAll(/^-|-$/g, '')  // remove leading or trailing hypen
+            .toString()
         }
     );
     return blogArticle;
@@ -53,6 +60,7 @@ export const createPost = mutation({
 // Query to fetch data
 // https://docs.convex.dev/functions/query-functions
 // const defaultPagination = 
+// NOT IN USE
 export const getPosts = query({
   args:{
     // the client should later pass the value as an arguments
@@ -122,6 +130,7 @@ async function authenticateUser(ctx: MutationCtx) {
 }
 
 // Get Individual Post by ID 
+
 export const getPostById = query({
   args:{
     // Receive the ID
@@ -162,7 +171,40 @@ export const getPostById = query({
     }
   }
 })
+export const getPostBySlug = query({
+  args:{
+    // Receive the ID
+    // refer from the post table
+    // Due to this value is from url params, 
+    // need to receive as string. 
+    postSlug: v.string()
+    // postId: v.id('posts')
+  },
+  handler: async(ctx,args)=>{
 
+
+    // Specify posts table
+    // return unique because it need to return as one single resutl
+    const post = await ctx.db.query('posts').withIndex('by_slug',(q)=>q.eq("slug",args.postSlug)).unique()
+    // this post can be null if postid is not found
+    // console.log(post)
+    if(!post){
+      return null
+    }
+
+
+    // Generate imageUrl
+    const resolvedImageUrl = 
+    post?.imageStorageId !== undefined ? 
+    await ctx.storage.getUrl(post.imageStorageId) : 
+    null
+
+    return {
+      ...post,
+      imageUrl: resolvedImageUrl     
+    }
+  }
+})
 interface searchREsultsType{
   _id: string,
   title: string,

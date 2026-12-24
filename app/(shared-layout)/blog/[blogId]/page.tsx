@@ -90,7 +90,8 @@ export const generateMetadata = async(
   // // Look comment on the getCachedPost
   // since the it only show static, we can use the regular fetch query. 
   // Seems like, we have to check the id post on the backend side
-  const post = await fetchQuery(api.posts.getPostById,{postId: blogId})
+  // const post = await fetchQuery(api.posts.getPostById,{postId: blogId})
+  const post = await fetchQuery(api.posts.getPostBySlug,{postSlug: blogId})
   // The main reason it need to be cache because 
   // Convex call is uncached, that's why the meta data can be possibly empty
   if(!post){
@@ -262,7 +263,10 @@ async function getCachedPost(blogId: string) {
   // cacheTag('post'). But remeber, you need to add the use server syntax and cachetag on your server action file
   // Then on your server action use the syntax updateTag('uniquetag') . The string must be similar to your server component/client
   await connection()
-  return await fetchQuery(api.posts.getPostById, { postId: blogId })
+  // this is using the id of the post
+  // return await fetchQuery(api.posts.getPostById, { postId: blogId })
+  // this is using the slug
+  return await fetchQuery(api.posts.getPostBySlug, { postSlug: blogId })
 
 }
 
