@@ -156,13 +156,6 @@ const Create = () => {
 
                 <form.Field
                 name="image"
-                validators={{
-                    onChange: ({value})=>{
-                        if(value!.size >= 5 * 1024 * 1024 ) {
-                            return 'Image must be less than 1MB'     
-                        }
-                    }
-                }}
                >
                {(field)=>
                     (
@@ -191,12 +184,13 @@ const Create = () => {
                                         }
                                     }
                                 }     
-                                />
+                                />            
                                 <FieldDescription>Select a picture to upload.</FieldDescription>
                             </Field>
                         </div>
                     )
                 }
+
                 </form.Field>
 
                 <form.Subscribe

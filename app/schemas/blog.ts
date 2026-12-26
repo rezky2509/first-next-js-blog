@@ -27,4 +27,5 @@ export const postBlogSchema = z.object({
         // image is undefined and not yet being upload
         // So your defaultValues can stay undefined, and parsed.data.image.type works without ?. or !
         .refine((file): file is File => file !== undefined, "Image is required")
+        .refine((file)=> file.size <=  1 * 1024 * 1024,"Image cannot more than 1 MB")
 })
