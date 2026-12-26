@@ -73,7 +73,12 @@ const Create = () => {
 
             // Option 2. Run the mutation on server action 
             // This approach recommended
-            const result = await createBlogAction(value)
+            // Need to parse it as File type 
+            //formSchema.parse(value) checks the data while the program runs and returns it with the validated type.
+            // If value passes every rule, you get the data back, and TypeScript types it using the schema's output, 
+            // so image is File instead of File | undefined.
+            const data = postBlogSchema.parse(value)
+            const result = await createBlogAction(data)
             // This reset the text value to empty
             formApi.reset()
             // resetting the file 
