@@ -1,35 +1,36 @@
-# Next Blog
+# NextNoob
  
-A blog management app built with Next.js, Convex and Better Auth. Signed-in users can publish posts with cover images, comment in real time and see who else is reading a post.
-
-BIG SHOUT OUT TO JAN MARSHALL https://www.youtube.com/@janmarshalcoding For the reference. This is just a learning project for NExtjs with Backend As Service
+A full-stack blog app built with Next.js, Convex and Better Auth. Users can publish posts with cover images, comment in real time and see who else is reading.
+ 
+**Live demo:** [nextnoob.polahjak.web.id](https://nextnoob.polahjak.web.id/)
+ 
+<!-- Add 2-3 screenshots or a short GIF here, for example:
+![Blog list](public/screenshots/blogs.png)
+-->
  
 ## Features
  
 - Email and password sign-up, login and logout
-- Create posts with an image upload (JPG or PNG, under 5 MB)
-- Blog list showing the latest 8 posts, cached with Next.js `"use cache"`
-- Live comments (`preloadQuery` + `usePreloadedQuery`)
-- "Viewing now" avatars using Convex Presence
+- Post creation with image upload (JPG or PNG, under 5 MB)
+- Public blog list showing the latest 8 posts, cached with `"use cache"`
+- Real-time comments using `preloadQuery` and `usePreloadedQuery`
+- "Viewing now" avatars with Convex Presence
 - Search across post titles and bodies
 - Light and dark themes
  
 ## Tech stack
  
-| Area | Tools |
-|---|---|
+| Area      | Tools                                                           |
+| --------- | --------------------------------------------------------------- |
 | Framework | Next.js 16 (App Router, Cache Components), React 19, TypeScript |
-| Backend | Convex (database, file storage, server functions) |
-| Auth | Better Auth via `@convex-dev/better-auth` |
-| UI | Tailwind CSS 4, shadcn, Base UI, Sonner |
-| Forms | TanStack Form, Zod |
+| Backend   | Convex (database, file storage, server functions)               |
+| Auth      | Better Auth via `@convex-dev/better-auth`                       |
+| UI        | Tailwind CSS 4, shadcn, Base UI, Sonner                         |
+| Forms     | TanStack Form, Zod                                              |
  
 ## Getting started
  
-### Prerequisites
- 
-- [Bun](https://bun.sh)
-- A Convex deployment (local or cloud)
+You need [Bun](https://bun.sh) and a Convex deployment (local or cloud).
  
 ### 1. Install
  
@@ -49,14 +50,14 @@ Keep this running. It creates the deployment and generates `convex/_generated`.
  
 ### 3. Set environment variables
  
-In `.env.local` (the URLs below are for a local deployment):
+In `.env.local` (values shown are for a local deployment):
  
-```bash
+```env
 NEXT_PUBLIC_CONVEX_URL=http://127.0.0.1:3210
 NEXT_PUBLIC_CONVEX_SITE_URL=http://127.0.0.1:3211
 ```
  
-On the Convex deployment, in a second terminal:
+Then, in a second terminal:
  
 ```bash
 bunx convex env set SITE_URL http://localhost:3000
@@ -73,22 +74,22 @@ Open [http://localhost:3000](http://localhost:3000).
  
 ## Scripts
  
-| Command | Description |
-|---|---|
-| `bun run dev` | Start the development server |
-| `bun run build` | Create a production build |
-| `bun run start` | Serve the production build |
-| `bun run lint` | Run ESLint |
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `bun run dev`   | Start the development server |
+| `bun run build` | Create a production build    |
+| `bun run start` | Serve the production build   |
+| `bun run lint`  | Run ESLint                   |
  
 ## Routes
  
-| Route | Description | Login required |
-|---|---|---|
-| `/` | Home | No |
-| `/blogs` | Latest posts | Yes |
-| `/blog/[blogId]` | Post, comments and presence | Yes |
-| `/create` | New post | Yes |
-| `/auth/login`, `/auth/sign-up` | Authentication | No |
+| Route                          | Description                 | Login required |
+| ------------------------------ | --------------------------- | -------------- |
+| `/`                            | Home                        | No             |
+| `/blogs`                       | Latest posts                | No             |
+| `/blog/[blogId]`               | Post, comments and presence | Yes            |
+| `/create`                      | New post                    | Yes            |
+| `/auth/login`, `/auth/sign-up` | Authentication              | No             |
  
 ## Project structure
  
@@ -106,16 +107,25 @@ proxy.ts          Redirects visitors without a session cookie
 - **posts:** `title`, `body`, `authorId`, `imageStorageId` (optional)
 - **comments:** `postId`, `authorId`, `authorName`, `body`
  
-## Deployment notes
+## Deployment
  
-- Set the two `NEXT_PUBLIC_` variables to your cloud deployment URLs, and `SITE_URL` to your live domain.
+- Set the two `NEXT_PUBLIC_` variables to your cloud deployment URLs.
+- Set `SITE_URL` on the Convex deployment to your live domain.
 - In `next.config.ts`, add your Convex hostname to `images.remotePatterns` and remove `dangerouslyAllowLocalIP`.
  
 ## Roadmap
  
 - Infinite scroll on the blog list
  
-## Further notes
+## Learning notes
  
-Learning notes are in `BAAS.md`, `routing.md`, `nextJS-jargon.md`, `tanstackForm.md`, `shadcnTheming.md` and `darkTheme.md`.
+- [Backend as a Service](BAAS.md)
+- [Routing](routing.md)
+- [Next.js jargon](nextJS-jargon.md)
+- [TanStack Form](tanstackForm.md)
+- [shadcn theming](shadcnTheming.md)
+- [Dark theme](darkTheme.md)
  
+## Credits
+ 
+Built as a learning project, using [Jan Marshall's](https://www.youtube.com/@janmarshalcoding) tutorials as a reference.
