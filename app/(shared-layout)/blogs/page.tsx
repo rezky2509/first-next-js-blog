@@ -101,7 +101,7 @@ async function LoadBlogList(){
     //   revalidate: 7200, // 2 hours until revalidated
     //   expire: 86400, // 1 day until expired
     // })
-    await connection()
+    // await connection()
     // Updated
     const data = await fetchQuery(
         api.posts.getPosts,
