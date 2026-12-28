@@ -14,6 +14,7 @@ import type * as http from "../http.js";
 import type * as postReaction from "../postReaction.js";
 import type * as posts from "../posts.js";
 import type * as presence from "../presence.js";
+import type * as rateLimit from "../rateLimit.js";
 import type * as tasks from "../tasks.js";
 
 import type {
@@ -29,6 +30,7 @@ declare const fullApi: ApiFromModules<{
   postReaction: typeof postReaction;
   posts: typeof posts;
   presence: typeof presence;
+  rateLimit: typeof rateLimit;
   tasks: typeof tasks;
 }>;
 
@@ -61,4 +63,5 @@ export declare const internal: FilterApi<
 export declare const components: {
   betterAuth: import("@convex-dev/better-auth/_generated/component.js").ComponentApi<"betterAuth">;
   presence: import("@convex-dev/presence/_generated/component.js").ComponentApi<"presence">;
+  rateLimiter: import("@convex-dev/rate-limiter/_generated/component.js").ComponentApi<"rateLimiter">;
 };

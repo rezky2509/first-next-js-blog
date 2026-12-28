@@ -11,6 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 // import { cacheLife } from 'next/cache'
 import { Metadata } from 'next'
 import { connection } from 'next/server'
+import { cacheLife } from 'next/cache'
 
 // Caching
 // export const dynamic = "auto"
@@ -80,7 +81,7 @@ const BlogsPage = async() => {
 // THis is granular control for nextjs streaming meaning you only want 
 // to render the loading state for certain part of the html element
 async function LoadBlogList(){
-    // "use cache"
+    "use cache"
 
     // Immitating a slow loading 
     // await new Promise((resolve)=>setTimeout(resolve,1000))
@@ -93,14 +94,14 @@ async function LoadBlogList(){
     // revalidate the data 
     
     // This is time based revalidate data
-    // cacheLife('seconds')    
+    cacheLife('minutes')    
     // You can refine the timing like below 
     // cacheLife({
     //   stale: 3600, // 1 hour until considered stale
     //   revalidate: 7200, // 2 hours until revalidated
     //   expire: 86400, // 1 day until expired
     // })
-    await connection()
+    // await connection()
     // Updated
     const data = await fetchQuery(
         api.posts.getPosts,

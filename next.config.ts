@@ -11,7 +11,7 @@ if (process.env.NODE_ENV !== "production") {
 const nextConfig: NextConfig = {
   /* config options here */
   // Disable temporarily. Due to worker unable to run cache component due to some reason.  
-  cacheComponents: false,
+  cacheComponents: true,
   // Disable temporarily. Due to worker unable to run cache component due to some reason.  
   partialPrefetching: false,
   turbopack: {
