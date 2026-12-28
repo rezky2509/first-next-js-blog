@@ -45,7 +45,7 @@ const STACK_ROWS = [
     name: 'Better Auth',
     role: 'User Sessions & Social OAuth',
     excerpt:
-      'Handles email-and-password accounts alongside one-click GitHub and Google OAuth authentication with typed session validation.',
+      'Handles email-and-password accounts alongside one-click OAuth authentication with typed session validation.',
     meta: 'Auth · OAuth & Credentials',
   },
   {
