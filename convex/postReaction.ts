@@ -1,14 +1,15 @@
-import { v } from "convex/values";
-import { query } from "./_generated/server";
+// import { v } from "convex/values";
+// import { query } from "./_generated/server";
 
+// TODO: Coming Soon Feature
 
-const ALLOWED_EMOJI = ['✌️','👩‍💻','😍','🔥']
+// const ALLOWED_EMOJI = ['✌️','👩‍💻','😍','🔥']
 
-export const getReactionByBlog = query({
-    args:{
-        blogId: v.id('postId')
-    },
-    handler: async(ctx,args)=>{
+// export const getReactionByBlog = query({
+//     args:{
+//         blogId: v.id('postId')
+//     },
+//     handler: async(ctx,args)=>{
         
-    }
-})
+//     }
+// })
