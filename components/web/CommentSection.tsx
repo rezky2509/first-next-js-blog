@@ -46,7 +46,10 @@ const CommentSection = (props: {
     // Then, we can use Destructure it
     // it need to be id from posts because it need to fetch from the post id
     // Remember the naming postId must match the folder naming scheme for dynamic routing
-    const params = useParams<{blogId: Id<'posts'>}>()
+    // const params = useParams<{blogId: Id<'posts'>}>()
+    // since the params now is type of slug, we use string 
+    const params = useParams<{blogId: string}>()
+
     // Get the user id 
 
     // Ways to load the comment and keeping the subscribe mechanism
@@ -75,6 +78,7 @@ const CommentSection = (props: {
     const form = useForm({
         defaultValues:{
             body:'',
+            // it should be slug. 
             postId: params.blogId
         },
         validators:{
@@ -82,7 +86,6 @@ const CommentSection = (props: {
         },
         // / ✅ `value` is automatically inferred as { body: string; postId: Id<'posts'> }
         onSubmit: async({value})=>{
-            // console.log(value)
            try {
             await createComment(value)
             toast.success("Successfully comment")

@@ -171,6 +171,7 @@ export const getPostById = query({
     }
   }
 })
+
 export const getPostBySlug = query({
   args:{
     // Receive the ID
@@ -190,7 +191,6 @@ export const getPostBySlug = query({
       return null
     }
 
-
     // Generate imageUrl
     const resolvedImageUrl = 
     post?.imageStorageId !== undefined ? 
@@ -203,6 +203,7 @@ export const getPostBySlug = query({
     }
   }
 })
+
 interface searchREsultsType{
   _id: string,
   title: string,

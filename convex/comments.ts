@@ -6,7 +6,9 @@ export const createComment = mutation({
     args:{
         // The payload
         body:v.string(),
-        postId: v.id("posts"),
+        // postId: v.id("posts"),
+        // It is actually slug
+        postId: v.string()     
 
     },
     handler:async(ctx,args)=>{
@@ -19,8 +21,20 @@ export const createComment = mutation({
         if(!user){
             throw new ConvexError('Not Authenticated')
         }
+
+        // Get the Post ID based on slug 
+        const post =
+        await ctx.db.query("posts").
+        withIndex('by_slug',(q)=>q.eq("slug",args.postId)).
+        unique() 
+        //unique only return on value
+        
+        if(!post){
+            throw new ConvexError('Post not found')
+        }
+
         return await ctx.db.insert('comments',{
-            postId: args.postId,
+            postId: post._id,
             body: args.body,
             // the author id is the one who write the comment
             authorId: user._id,

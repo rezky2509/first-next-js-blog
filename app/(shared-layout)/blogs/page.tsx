@@ -11,7 +11,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 // import { cacheLife } from 'next/cache'
 import { Metadata } from 'next'
 import { connection } from 'next/server'
-import { cacheLife } from 'next/cache'
 
 // Caching
 // export const dynamic = "auto"
